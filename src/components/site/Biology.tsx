@@ -73,8 +73,8 @@ export function Biology() {
           mutations rewire transcriptional programs, and the resulting mRNA
           abundance pattern — the transcriptome — encodes both tissue of origin and
           oncogenic state. Bulk RNA-Seq captures this signal at ~20K-gene
-          resolution, and supervised learning can recover subtype identity with
-          near-pathology-grade accuracy.
+          resolution, and supervised learning can recover the cancer type
+          from it.
         </p>
 
         {/* Hallmarks grid */}
@@ -167,7 +167,7 @@ export function Biology() {
             },
             {
               t: "High-dimensional but low-rank",
-              d: "Of 20K measured genes, the subtype-relevant variance concentrates in <200 PCs — exactly the regime where regularized neural nets outperform classical baselines.",
+              d: "Of the ~20K protein-coding genes, a small subset carries most of the tissue identity, so even simple classifiers separate these five types well.",
             },
           ].map((c) => (
             <div key={c.t} className="rounded-md border border-border bg-card p-5">

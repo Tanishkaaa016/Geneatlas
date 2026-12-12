@@ -1,9 +1,9 @@
 import { SectionHead } from "./Dataset";
 
 const steps = [
-  { n: "01", t: "Acquire", d: "TCGA RNA-Seq counts (HTSeq) via GDC API for 5 pan-cancer subtypes." },
-  { n: "02", t: "Filter", d: "Low-expression gene removal, log₂(RPKM+1) normalization." },
-  { n: "03", t: "Select", d: "Top 5000 most variable genes retained as model input panel." },
+  { n: "01", t: "Acquire", d: "TCGA RNA-Seq from the UCSC Xena Toil recompute (RSEM gene TPM)." },
+  { n: "02", t: "Filter", d: "Keep primary tumours from five cancer types; values are log₂(TPM+0.001)." },
+  { n: "03", t: "Select", d: "Top 5000 most variable genes in the training set retained as model input panel." },
   { n: "04", t: "Split", d: "Stratified 80/20 train/test split (random_state=42)." },
   { n: "05", t: "Train", d: "TensorFlow/Keras MLP with batch norm, dropout, early stopping." },
   { n: "06", t: "Explain", d: "DeepSHAP per-prediction attributions mapped to gene symbols." },
@@ -23,7 +23,7 @@ export function Methodology() {
   return (
     <section id="methodology" className="border-b border-border bg-secondary/40">
       <div className="mx-auto max-w-7xl px-6 py-24">
-        <SectionHead num="02" kicker="Methodology" title="From raw counts to interpretable subtype calls." />
+        <SectionHead num="02" kicker="Methodology" title="From expression data to interpretable subtype calls." />
 
         <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((step) => (

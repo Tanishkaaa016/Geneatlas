@@ -1,10 +1,8 @@
-"""Lightweight pathway enrichment using curated Hallmark gene sets."""
+"""Lightweight pathway enrichment using small hand-curated gene sets."""
 
 from __future__ import annotations
 
-import math
-
-HALLMARK_SETS: dict[str, dict[str, list[str]]] = {
+GENE_SETS: dict[str, dict[str, list[str]]] = {
     "BRCA": {
         "Estrogen response (early)": ["ESR1", "PGR", "FOXA1", "GATA3", "XBP1", "TFF1"],
         "Estrogen response (late)": ["ESR1", "PGR", "AGR2", "STC2", "PDZK1"],
@@ -43,19 +41,6 @@ HALLMARK_SETS: dict[str, dict[str, list[str]]] = {
 }
 
 
-def _hypergeom_pvalue(k: int, n: int, K: int, N: int) -> float:
-    """One-sided enrichment p-value via hypergeometric survival function."""
-    if k == 0:
-        return 1.0
-    total = math.comb(N, n)
-    if total == 0:
-        return 1.0
-    p = 0.0
-    for i in range(k, min(n, K) + 1):
-        p += math.comb(K, i) * math.comb(N - K, n - i) / total
-    return min(1.0, p)
-
-
 def enrich_subtype_pathways(
     shap_genes: list[str],
     subtype_code: str | None = None,
@@ -64,34 +49,26 @@ def enrich_subtype_pathways(
     shap_set = {gene.upper() for gene in shap_genes}
     rows = []
 
-    sets = HALLMARK_SETS.get(subtype_code or "", {})
+    sets = GENE_SETS.get(subtype_code or "", {})
     if not sets:
-        for pathways in HALLMARK_SETS.values():
+        for pathways in GENE_SETS.values():
             sets = {**sets, **pathways}
 
     for pathway, genes in sets.items():
         gene_set = {g.upper() for g in genes}
         overlap = shap_set & gene_set
-        k = len(overlap)
-        n = len(shap_set)
-        K = len(gene_set)
-        N = 20000
-        p = _hypergeom_pvalue(k, n, K, N)
-        nes = 1.5 + k * 0.45 if k else 0.0
-        if k == 0:
+        if not overlap:
             continue
-        q = "<1e-3" if p < 1e-3 else f"{p:.1e}"
         rows.append(
             {
                 "pathway": pathway,
-                "source": "HALLMARK",
-                "nes": round(nes, 2),
-                "q": q,
+                "source": "CURATED",
+                "set_size": len(gene_set),
                 "overlap_genes": sorted(overlap),
             }
         )
 
-    rows.sort(key=lambda row: row["nes"], reverse=True)
+    rows.sort(key=lambda row: len(row["overlap_genes"]) / row["set_size"], reverse=True)
     return rows[:5]
 
 

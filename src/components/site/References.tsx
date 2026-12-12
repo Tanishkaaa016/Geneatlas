@@ -5,7 +5,9 @@ const limitations = [
   "5 subtypes only; pan-cancer extension requires retraining on the full 33-cohort TCGA set.",
   "Demo endpoint runs on Render's free tier — cold starts and model-load failures are possible.",
   "SHAP attributions are correlational, not causal; biomarkers should be validated experimentally.",
-  "No external validation cohort yet (e.g. ICGC, GTEx tumour-adjacent). Generalization is unverified.",
+  "No external validation cohort yet. Generalization is unverified.",
+  "The model has no normal-tissue class, so any sample is assigned to one of the five cancers.",
+  "Logistic regression performs as well as the neural network on this task.",
 ];
 
 const refs = [
@@ -13,11 +15,6 @@ const refs = [
     t: "The Cancer Genome Atlas Research Network — Pan-Cancer Atlas",
     a: "TCGA, 2018",
     href: "https://www.cell.com/pb-assets/consortium/pancanceratlas/pancani3/index.html",
-  },
-  {
-    t: "Attention Is All You Need",
-    a: "Vaswani et al., NeurIPS 2017",
-    href: "https://arxiv.org/abs/1706.03762",
   },
   {
     t: "A Unified Approach to Interpreting Model Predictions (SHAP)",

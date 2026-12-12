@@ -25,7 +25,8 @@ export function Biomarkers() {
         <SectionHead num="04" kicker="Biomarkers" title="Which genes define each subtype?" />
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Top discriminating genes per cancer type, exported from the training cohort using
-          class-specific mean expression ranking. Live predictions use per-sample SHAP attributions.
+          mean standardized expression per class (the score on each card). These are not SHAP
+          values; SHAP is used only for live predictions.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-2">
@@ -50,7 +51,7 @@ export function Biomarkers() {
         <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {data.genes.map((gene, index) => (
             <li
-              key={gene.symbol}
+              key={gene.ensembl ?? gene.symbol}
               className="animate-fade-up rounded-md border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:shadow-md"
               style={{ animationDelay: `${index * 40}ms` }}
             >
@@ -63,7 +64,7 @@ export function Biomarkers() {
                 <div className="flex items-baseline justify-between">
                   <span className="font-display text-2xl text-primary">{gene.symbol}</span>
                   <span className="font-mono text-xs text-[color:var(--rust)]">
-                    {gene.shap.toFixed(2)}
+                    z {gene.shap.toFixed(2)}
                   </span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">

@@ -137,7 +137,7 @@ export function Classifier() {
                 {file?.name ?? "Drop a gene expression CSV"}
               </div>
               <div className="mt-1 text-xs text-muted-foreground">
-                One row per sample · columns = Ensembl IDs · log₂(RPKM+1)
+                One row per sample · columns = Ensembl IDs · log₂(TPM+0.001)
               </div>
             </label>
 

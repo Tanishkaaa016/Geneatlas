@@ -21,7 +21,7 @@ export function Survival() {
         <SectionHead
           num="06"
           kicker="Prognosis context"
-          title="Subtype-level survival outlook (TCGA literature)."
+          title="Subtype-level survival outlook (illustrative)."
         />
         <p className="mt-4 max-w-3xl text-muted-foreground">
           {survival.disclaimer} Source: {survival.source}.

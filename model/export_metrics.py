@@ -176,8 +176,8 @@ def export_pathways(biomarker_atlas):
 def export_survival():
     """Subtype-level survival statistics from TCGA literature (illustrative)."""
     return {
-        "disclaimer": "Illustrative TCGA literature-based median overall survival by cancer type. Not computed from this cohort (clinical follow-up not in current dataset).",
-        "source": "TCGA Pan-Cancer Atlas published survival summaries",
+        "disclaimer": "Illustrative median overall survival by cancer type. Not computed from this cohort (clinical follow-up not in current dataset).",
+        "source": "Hand-entered approximate values, not yet checked against a publication",
         "curves": [
             {
                 "code": "BRCA",

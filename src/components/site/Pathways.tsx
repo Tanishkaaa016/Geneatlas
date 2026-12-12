@@ -3,7 +3,6 @@ import pathwayData from "@/data/pathways.json";
 import type { PathwaySubtype } from "@/lib/types";
 
 const enrich = pathwayData as PathwaySubtype[];
-const maxNES = Math.max(...enrich.flatMap((subtype) => subtype.rows.map((row) => row.nes)), 1);
 
 export function Pathways() {
   return (
@@ -11,13 +10,12 @@ export function Pathways() {
       <div className="mx-auto max-w-7xl px-6 py-24">
         <SectionHead
           num="05"
-          kicker="Pathway enrichment"
+          kicker="Pathway overlap"
           title="From single genes to biological programs."
         />
         <p className="mt-4 max-w-3xl text-muted-foreground">
-          Subtype biomarkers were tested against curated MSigDB Hallmark gene sets using
-          hypergeometric enrichment. Pathways with gene overlap from the exported biomarker panel
-          are shown below.
+          The top genes for each cancer type are compared with small hand-curated gene sets.
+          This is a simple overlap check, not a formal enrichment analysis.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -30,8 +28,7 @@ export function Pathways() {
 
               {subtype.rows.length === 0 ? (
                 <p className="text-sm text-muted-foreground">
-                  No significant Hallmark overlap at current threshold — expand biomarker panel or
-                  re-run enrichment after SHAP aggregation.
+                  No overlap between the top genes and these gene sets.
                 </p>
               ) : (
                 <ul className="space-y-3">
@@ -40,7 +37,7 @@ export function Pathways() {
                       <div className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="truncate text-foreground">{row.pathway}</span>
                         <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
-                          NES {row.nes.toFixed(2)} · q {row.q}
+                          {row.overlap_genes?.length ?? 0} of {row.set_size} genes
                         </span>
                       </div>
                       <div className="mt-1 flex items-center gap-2">
@@ -48,7 +45,7 @@ export function Pathways() {
                           <div
                             className="h-full rounded-full"
                             style={{
-                              width: `${(row.nes / maxNES) * 100}%`,
+                              width: `${((row.overlap_genes?.length ?? 0) / row.set_size) * 100}%`,
                               background: "var(--forest)",
                             }}
                           />

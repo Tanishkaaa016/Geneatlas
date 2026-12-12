@@ -5,9 +5,8 @@
     "rows": [
       {
         "pathway": "Estrogen response (early)",
-        "source": "HALLMARK",
-        "nes": 1.95,
-        "q": "2.4e-03",
+        "source": "CURATED",
+        "set_size": 6,
         "overlap_genes": [
           "GATA3"
         ]
@@ -30,9 +29,8 @@
     "rows": [
       {
         "pathway": "Surfactant metabolism",
-        "source": "HALLMARK",
-        "nes": 3.3,
-        "q": "<1e-3",
+        "source": "CURATED",
+        "set_size": 5,
         "overlap_genes": [
           "NAPSA",
           "SFTPA1",

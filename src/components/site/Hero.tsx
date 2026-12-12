@@ -6,20 +6,23 @@ import {
 } from "lucide-react";
 
 import { Helix } from "./Helix";
+import metrics from "@/data/metrics.json";
 
 const subtypes = [
-  { code: "BRCA", name: "Breast Invasive Carcinoma", n: 300 },
-  { code: "KIRC", name: "Kidney Renal Clear Cell", n: 146 },
-  { code: "COAD", name: "Colon Adenocarcinoma", n: 78 },
-  { code: "LUAD", name: "Lung Adenocarcinoma", n: 141 },
-  { code: "PRAD", name: "Prostate Adenocarcinoma", n: 136 },
+  { code: "BRCA", name: "Breast Invasive Carcinoma", n: 1092 },
+  { code: "KIRC", name: "Kidney Renal Clear Cell", n: 530 },
+  { code: "COAD", name: "Colon Adenocarcinoma", n: 288 },
+  { code: "LUAD", name: "Lung Adenocarcinoma", n: 513 },
+  { code: "PRAD", name: "Prostate Adenocarcinoma", n: 495 },
 ];
 
+const { dataset, evaluation } = metrics;
+
 const stats = [
-  { v: "881", l: "TCGA Samples" },
-  { v: "20,531", l: "Gene Features" },
-  { v: "96.8%", l: "Test Accuracy" },
-  { v: "0.98", l: "Macro ROC-AUC" },
+  { v: dataset.samples.toLocaleString("en-US"), l: "TCGA Samples" },
+  { v: dataset.features.toLocaleString("en-US"), l: "Gene Features" },
+  { v: `${(evaluation.accuracy * 100).toFixed(1)}%`, l: "Test Accuracy" },
+  { v: evaluation.macro_f1.toFixed(2), l: "Macro F1" },
 ];
 
 export function Hero() {
@@ -49,10 +52,9 @@ export function Hero() {
           <p className="mt-8 max-w-xl text-lg text-muted-foreground">
             GeneAtlas is an explainable AI platform for pan-cancer
             classification from bulk RNA-seq expression. By combining an
-            attention-based neural network with SHAP explainability, it
-            identifies clinically relevant biomarkers while providing
-            transparent, interpretable predictions across multiple TCGA cancer
-            subtypes.
+            feed-forward neural network with SHAP explainability, it
+            classifies five TCGA cancer types and shows which genes drove
+            each prediction.
           </p>
 
           {/* Quick Links */}

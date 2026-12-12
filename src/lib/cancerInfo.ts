@@ -18,7 +18,7 @@ export const cancerInfo: Record<
       "VEGFA",
     ],
 
-    tcgaSamples: 603,
+    tcgaSamples: 530,
   },
 
   "Breast Invasive Carcinoma": {
@@ -33,7 +33,7 @@ export const cancerInfo: Record<
       "FOXA1",
     ],
 
-    tcgaSamples: 1212,
+    tcgaSamples: 1092,
   },
 
   "Lung Adenocarcinoma": {
@@ -48,7 +48,7 @@ export const cancerInfo: Record<
       "ROS1",
     ],
 
-    tcgaSamples: 574,
+    tcgaSamples: 513,
   },
 
   "Colon Adenocarcinoma": {
@@ -63,7 +63,7 @@ export const cancerInfo: Record<
       "PIK3CA",
     ],
 
-    tcgaSamples: 331,
+    tcgaSamples: 288,
   },
 
   "Prostate Adenocarcinoma": {
@@ -78,6 +78,6 @@ export const cancerInfo: Record<
       "NKX3-1",
     ],
 
-    tcgaSamples: 548,
+    tcgaSamples: 495,
   },
 };

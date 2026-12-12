@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "3,268 TCGA samples · 5,000 genes · held-out test metrics · SHAP explainability · clinical decision support.",
+          "2,918 TCGA primary tumours · 5,000 genes · held-out test metrics · SHAP explainability · clinical decision support.",
       },
     ],
     links: [

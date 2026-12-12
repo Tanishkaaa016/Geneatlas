@@ -17,8 +17,7 @@ export type BiomarkerAtlas = Record<
 export type PathwayRow = {
   pathway: string;
   source: string;
-  nes: number;
-  q: string;
+  set_size: number;
   overlap_genes?: string[];
 };
 

@@ -72,7 +72,8 @@ def metrics():
 @app.post("/api/predict")
 async def predict(file: UploadFile = File(...)):
     try:
-        df = pd.read_csv(file.file)
+        sep = "\t" if (file.filename or "").lower().endswith(".tsv") else ","
+        df = pd.read_csv(file.file, sep=sep)
         result = predict_dataframe(df)
         result[0]["biomarkers"] = explain_sample(df)
         return _success(result)

@@ -32,6 +32,12 @@ phenotype = phenotype[
     phenotype["primary disease or tissue"].isin(TARGET_CANCERS)
 ]
 
+# Primary tumours from TCGA only: adjacent normals carry the same disease label
+phenotype = phenotype[
+    (phenotype["_study"] == "TCGA")
+    & (phenotype["_sample_type"] == "Primary Tumor")
+]
+
 print("Samples kept:", len(phenotype))
 
 print("\nCancer counts:")

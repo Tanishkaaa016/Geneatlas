@@ -1,6 +1,6 @@
 # GeneAtlas
 
-GeneAtlas is an explainable pan-cancer RNA-Seq classification platform for Medical Intelligence research. It combines a TensorFlow deep neural network, SHAP biomarker discovery, pathway enrichment, clinical decision support, and an interactive web portal.
+GeneAtlas is an explainable pan-cancer RNA-Seq classification platform for Medical Intelligence research. It combines a TensorFlow deep neural network, SHAP biomarker discovery, pathway overlap, clinical decision support, and an interactive web portal.
 
 **Live demo:** https://geneatlas.tanishkabajpai2005.workers.dev
 
@@ -10,7 +10,7 @@ GeneAtlas is an explainable pan-cancer RNA-Seq classification platform for Medic
 - Returns **SHAP-based biomarkers** per prediction
 - Provides **clinical decision-support context** (recommended tests, therapeutic targets, uncertainty bands)
 - Exports a **PDF research report**
-- Displays **real held-out test metrics**, baseline comparisons, calibration, pathway enrichment, and survival context
+- Displays **real held-out test metrics**, baseline comparisons, calibration, pathway gene overlap, and survival context
 
 ## Architecture
 
@@ -85,7 +85,7 @@ model/
 | SHAP | Explainable AI |
 | Calibration + baselines | Rigorous ML evaluation |
 | Clinical panel | Medical decision support |
-| Pathway enrichment | Systems biology |
+| Pathway gene overlap | Systems biology |
 | Full-stack deployment | Software engineering |
 
 ## Important disclaimer
